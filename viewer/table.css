@@ -1,0 +1,147 @@
+:root .site-content details.chart-data {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ui-text);
+  font-size: .875rem;
+  text-align: left;
+}
+
+/* Keep the disclosure next to its data in the DOM and put its icon in the header. */
+:root .site-content details.chart-data > summary {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0;
+  list-style: none;
+  cursor: pointer;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  box-shadow: none;
+  color: var(--ui-muted);
+}
+.chart-data > summary::-webkit-details-marker { display: none; }
+.chart-data > summary::before { content: none; }
+:root .site-content details.chart-data[open] > summary,
+:root .site-content details.chart-data > summary:hover {
+  color: var(--ui-accent);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+:root .site-content .chart-data > summary svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+:root .site-content details.chart-data > button.chart-data-close {
+  display: block;
+  width: fit-content;
+  min-height: 32px;
+  margin: 8px 0 0 auto;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ui-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+:root .site-content details.chart-data > button.chart-data-close:hover {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.chart-data > div {
+  container-type: inline-size;
+  overflow: auto;
+  max-height: min(26rem, 65vh);
+  margin-top: .35rem;
+}
+
+:root .site-content .chart-data table.chart-data-grid {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.chart-data-grid caption {
+  position: sticky;
+  left: 0;
+  max-width: 100cqi;
+  text-align: left;
+  padding-bottom: .45rem;
+  color: var(--ui-muted);
+}
+:root .site-content details.chart-data .chart-data-grid :is(tr, th, td) {
+  background: transparent;
+  border: none;
+  color: var(--ui-text);
+  text-align: left;
+}
+:root .site-content details.chart-data .chart-data-grid td {
+  padding: .38rem .625rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ui-border) 55%, transparent);
+}
+:root .site-content details.chart-data .chart-data-grid th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0;
+  background: var(--ui-surface-alt);
+  border-bottom: 1px solid var(--ui-border);
+}
+:root .site-content .chart-data .chart-data-grid .numeric { text-align: right; }
+.chart-data-grid td.numeric { white-space: nowrap; }
+:root .site-content .chart-data .chart-data-grid th button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: .5rem 1.6rem .5rem .625rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: inherit;
+  position: relative;
+  white-space: normal;
+  text-wrap: balance;
+  cursor: pointer;
+}
+:root .site-content .chart-data .chart-data-grid th[aria-sort] button,
+:root .site-content .chart-data .chart-data-grid th button:hover:not(:disabled) {
+  color: var(--ui-accent);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+.chart-data-grid button::after {
+  content: "";
+  display: inline-block;
+  width: .65em;
+  height: .85em;
+  position: absolute;
+  right: .55rem;
+  top: calc(50% - .425em);
+  background: currentColor;
+  opacity: .55;
+  clip-path: polygon(50% 0, 100% 38%, 0 38%, 0 62%, 100% 62%, 50% 100%, 0 62%, 0 38%);
+}
+.chart-data-grid [aria-sort] button::after {
+  opacity: 1;
+  clip-path: polygon(50% 22%, 100% 78%, 0 78%);
+}
+.chart-data-grid [aria-sort="descending"] button::after { transform: rotate(180deg); }
+.chart-data :focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
+.chart-data > summary:focus-visible { outline-offset: 2px; }

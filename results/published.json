@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "pages": {
+    "/have-movies-gotten-worse/": [
+      {
+        "site": "assets/jsons/have-movies-gotten-worse.json",
+        "package": "results/have-movies-gotten-worse.json",
+        "sha256": "1566580a7af2b94f19bfff267f8080e0ada51122366b71628a9b2d29da39477c"
+      },
+      {
+        "site": "assets/images/have-movies-gotten-worse/loess_rating_by_release_year_with_90ci_zoomed.png",
+        "package": "figures/loess_rating_by_release_year_with_90ci_zoomed.png",
+        "sha256": "882ac9d22a4e38d168d4219177352ed7a587df50b0fc5d5988f25ebbbcbb63b1"
+      },
+      {
+        "site": "assets/images/have-movies-gotten-worse/loess_ratings_by_age_group.png",
+        "package": "figures/loess_ratings_by_age_group.png",
+        "sha256": "6cbb1d40cb5abd3958dad7732be4a3c95c2dd2761df022aad4c6b84df93163e7"
+      },
+      {
+        "site": "assets/images/have-movies-gotten-worse/ml25m_selection_and_full_catalog.png",
+        "package": "figures/ml25m_selection_and_full_catalog.png",
+        "sha256": "b45a03605b0468336791c40b56bb21093059f5029b6542b9d4e7a4f8533abcdd"
+      },
+      {
+        "site": "assets/images/have-movies-gotten-worse/movies_by_release_year.png",
+        "package": "figures/movies_by_release_year.png",
+        "sha256": "baa9bfbe374c740901c9591712a85330a88991d163155b3d5ba584722599bfed"
+      },
+      {
+        "site": "assets/js/chart-data.js",
+        "package": "viewer/chart-data.js",
+        "sha256": "8292a348648262082f1503bbe3b3330656a6d8367c1262515e573f8607b139b6"
+      },
+      {
+        "site": "assets/js/have-movies-gotten-worse.js",
+        "package": "viewer/have-movies-gotten-worse.js",
+        "sha256": "ef457f985dd20bb83d0045816e27891c903d80659b068c7d396809a3ba5801e2"
+      },
+      {
+        "site": "assets/css/have-movies-gotten-worse.css",
+        "package": "viewer/have-movies-gotten-worse.css",
+        "sha256": "a1ad51deffcd2728483ebcc9f0a262874131f8a73d5e4962f680a4b422696f04"
+      }
+    ]
+  }
+}

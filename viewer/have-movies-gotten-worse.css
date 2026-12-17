@@ -1,0 +1,169 @@
+.site-content figure.release-plot {
+  margin: 1.6rem 0;
+  container-type: inline-size;
+  font: 400 15px/1.35 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.release-plot img { display: block; width: 100%; }
+.release-plot .release-sheet {
+  background: white;
+  color: #142e46;
+  color-scheme: light;
+  padding: 3%;
+  border: 1px solid #c5d3df;
+  container-type: inline-size;
+}
+.release-content {
+  position: relative;
+  --heading-size: clamp(19px, 2.65cqi, 28px);
+}
+.release-plot .release-heading {
+  position: relative;
+  padding-right: 72px;
+  font-size: var(--heading-size);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.release-plot .release-note {
+  margin-top: 8px;
+  font-size: clamp(13px, 1.55cqi, 16px);
+  color: #516778;
+}
+.release-sheet button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+/* The table stays in reading order below the plot. Its toggle shares the download toolbar. */
+:root .site-content .release-content details.chart-data {
+  margin: 0;
+  --ui-text: #142e46;
+  --ui-muted: #516778;
+  --ui-surface-alt: #edf4fa;
+  --ui-border: #c5d3df;
+  --ui-accent: #00766f;
+}
+:root .site-content .release-content .chart-data > summary::before { content: none; }
+:root .site-content .release-content details.chart-data > summary,
+.release-sheet .release-save {
+  position: absolute;
+  right: -7px;
+  top: calc(.6 * var(--heading-size) - 18px);
+  padding: 0;
+  border-radius: 4px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: #516778;
+}
+:root .site-content .release-content details.chart-data > summary { right: 29px; }
+.release-sheet .chart-data-grid caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+:root .site-content .release-content details.chart-data[open] > summary,
+:root .site-content .release-content details.chart-data > summary:hover,
+.release-sheet .release-save:hover { background: #edf5f5; color: #00766f; }
+.release-legend, .release-legend > *, .release-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.release-legend {
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+  font-size: clamp(13px, 1.8cqi, 16px);
+}
+.release-key { background: var(--tone); width: 25px; height: 3px; }
+.release-key.dot { width: 10px; height: 10px; border-radius: 50%; }
+.release-key.fit { box-shadow: 0 0 0 4px #d8e7fb; height: 2px; }
+.release-sheet .release-toggle {
+  margin: 8px 0 0;
+  font-size: 14px;
+  cursor: pointer;
+  width: fit-content;
+}
+.release-toggle input { margin: 0; accent-color: #225fc5; }
+.release-stage { position: relative; margin-top: 15px; }
+.release-stage svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+.release-stage svg[role="group"] { cursor: default; }
+.release-stage :is([data-age-group], [data-age-label]) { cursor: pointer; }
+.release-sheet :focus-visible { outline: 2px solid #225fc5; outline-offset: 2px; }
+.release-stage svg:focus { outline: none; }
+.release-stage svg:focus-visible .release-year-axis { text-decoration: underline; }
+.release-credit {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #cdd9e0;
+  color: #51677a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.release-credit b { margin-left: auto; color: inherit; }
+.release-tip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  background: #142e46;
+  color: white;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-line;
+  padding: 7px 10px;
+  max-width: 100%;
+  width: max-content;
+  box-sizing: border-box;
+}
+#media-taste-overall .release-tip,
+#media-taste-histogram .release-tip {
+  background: #f5f9fc;
+  color: #142e46;
+  border: 1px solid #c5d3df;
+  padding: 5px 9px;
+}
+#media-taste-overall .release-tip:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 12px;
+  background: white;
+  color: #516778;
+}
+#media-taste-overall .release-tip b { color: #142e46; text-align: right; }
+#media-taste-overall .release-tip b:last-child { color: #225fc5; }
+/* Keep the selected year's values available to screen readers. */
+#media-taste-catalog .release-tip {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  top: 0;
+}
+@container (max-width: 470px) {
+  .release-legend { gap: 3px 14px; }
+  .release-key.fit { margin-left: 4px; }
+}
+.release-stage [data-age-label]:focus { outline: none; }
+.release-stage [data-age-label]:focus-visible text { text-decoration: underline; }
+.release-stage [data-age-label]:hover text { font-weight: 700; }
